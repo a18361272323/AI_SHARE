@@ -4,7 +4,7 @@ import path from "node:path";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
-const gitRef = execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+const gitRef = execFileSync("git", ["rev-parse", "HEAD"], {
   cwd: rootDir,
   encoding: "utf8",
 }).trim();
