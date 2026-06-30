@@ -1289,6 +1289,7 @@ button {
 .is-active .conversion-panel,
 .is-active .quote-panel,
 .is-active .launch-stats,
+.is-active .case-demo-link,
 .is-active .skill-chip,
 .is-active .skill-side article,
 .is-active .skill-green,
@@ -1711,80 +1712,54 @@ button {
 
 .case-demo-link {
   position: relative;
-  z-index: 14;
-  display: inline-grid;
-  grid-template-columns: 46px auto;
+  z-index: 9;
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  min-width: 250px;
-  margin-top: 30px;
-  padding: 13px 18px 13px 14px;
-  border: 1px solid rgba(217, 180, 106, 0.38);
+  justify-content: center;
+  gap: 12px;
+  min-height: 58px;
+  margin-top: 26px;
+  padding: 0 24px;
+  border: 1px solid rgba(56, 215, 200, 0.36);
   border-radius: 999px;
   background:
-    linear-gradient(135deg, rgba(217, 180, 106, 0.22), rgba(56, 215, 200, 0.06)),
-    rgba(255, 255, 255, 0.052);
-  color: var(--text);
+    linear-gradient(180deg, rgba(56, 215, 200, 0.18), rgba(56, 215, 200, 0.055)),
+    rgba(10, 18, 28, 0.76);
+  box-shadow: var(--shadow-product), 0 0 28px rgba(56, 215, 200, 0.12);
+  color: #dffefa;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 900;
   text-decoration: none;
-  box-shadow:
-    0 18px 52px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(16px) saturate(1.12);
-  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+  backdrop-filter: blur(18px) saturate(1.14);
+  transition:
+    transform var(--motion-smooth),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .case-demo-link svg {
-  width: 46px;
-  height: 46px;
-  padding: 11px;
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.28), transparent 42%),
-    linear-gradient(135deg, var(--gold), rgba(56, 215, 200, 0.88));
-  color: #061018;
-  stroke: currentColor;
-  stroke-width: 1.8;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
   fill: none;
-  box-shadow: 0 10px 28px rgba(217, 180, 106, 0.22);
-}
-
-.case-demo-link span {
-  display: grid;
-  gap: 2px;
-  line-height: 1;
-}
-
-.case-demo-link b {
-  color: #fff;
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 0;
-}
-
-.case-demo-link em {
-  color: rgba(217, 180, 106, 0.86);
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 850;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  stroke: currentColor;
+  stroke-width: 1.85;
 }
 
 .case-demo-link:hover,
 .case-demo-link:focus-visible {
-  transform: translateY(-2px);
-  border-color: rgba(217, 180, 106, 0.68);
+  transform: translateY(-3px);
+  border-color: rgba(56, 215, 200, 0.64);
   background:
-    linear-gradient(135deg, rgba(217, 180, 106, 0.3), rgba(56, 215, 200, 0.11)),
-    rgba(255, 255, 255, 0.074);
-  box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(217, 180, 106, 0.08) inset;
+    linear-gradient(180deg, rgba(56, 215, 200, 0.24), rgba(56, 215, 200, 0.08)),
+    rgba(10, 18, 28, 0.86);
+  box-shadow: var(--shadow-product-hover), 0 0 34px rgba(56, 215, 200, 0.18);
 }
 
-.case-demo-link:focus-visible {
-  outline: 2px solid rgba(56, 215, 200, 0.58);
-  outline-offset: 4px;
+.lottery-demo-link {
+  margin-left: 310px;
 }
 
 .metrics {

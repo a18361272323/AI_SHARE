@@ -21,29 +21,6 @@ http://127.0.0.1:5178/
 npm run build:css
 ```
 
-## 构建薪福通低开产物
-
-本项目为纯前端静态页，无模型、无后端接口。低开平台使用 iframe srcdoc 注入，构建时会把入口 HTML 中的 CSS、JS、图片资源改写为 jsDelivr 绝对路径。
-
-```bash
-npm run build:lowcode
-```
-
-默认 CDN 地址：
-
-```text
-https://cdn.jsdelivr.net/gh/a18361272323/AI_SHARE@main
-```
-
-生成产物：
-
-```text
-dist/index.srcdoc.html
-dist/xft-onmount.js
-```
-
-更多说明见 [DEPLOY_LOWCODE.md](./DEPLOY_LOWCODE.md)。
-
 ## 测试
 
 ```bash
@@ -66,3 +43,4 @@ assets/
 ```
 
 更多说明见 [DEPLOY_INTRANET.md](./DEPLOY_INTRANET.md)。
+
