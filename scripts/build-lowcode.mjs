@@ -1,11 +1,16 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
+const gitRef = execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+  cwd: rootDir,
+  encoding: "utf8",
+}).trim();
 const repoCdnBase =
   process.env.LOWCODE_CDN_BASE ||
-  "https://cdn.jsdelivr.net/gh/a18361272323/AI_SHARE@main";
+  `https://cdn.jsdelivr.net/gh/a18361272323/AI_SHARE@${gitRef}`;
 
 function toCdnPath(relativePath) {
   const normalized = relativePath.replace(/^\.\//, "").replace(/\\/g, "/");
