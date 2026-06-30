@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI + 薪福通低开平台实践落地汇报</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./tailwind.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen overflow-hidden bg-slate-950 text-slate-100 antialiased">
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-people" viewBox="0 0 24 24">
+        <path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+        <path d="M16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+        <path d="M2.5 21a6.5 6.5 0 0 1 13 0" />
+        <path d="M14.5 14.5A5.5 5.5 0 0 1 21.5 20" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path d="M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+        <path d="M8 2v4M16 2v4M3 9h18M8 13h3M14 13h3M8 17h3" />
+      </symbol>
+      <symbol id="icon-yuan" viewBox="0 0 24 24">
+        <path d="m6 4 6 8 6-8M8 12h8M8 16h8M12 12v8" />
+        <circle cx="12" cy="12" r="10" />
+      </symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24">
+        <path d="M3 7a3 3 0 0 1 3-3h13v16H6a3 3 0 0 1-3-3Z" />
+        <path d="M3 8h17a2 2 0 0 1 2 2v6h-6a3 3 0 0 1 0-6h6" />
+        <path d="M17 13h.01" />
+      </symbol>
+      <symbol id="icon-file-check" viewBox="0 0 24 24">
+        <path d="M6 3h9l4 4v14H6Z" />
+        <path d="M14 3v5h5M8.5 15.5l2.5 2.5 5-6M8 10h4" />
+      </symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24">
+        <path d="m9 7-5 5 5 5M15 7l5 5-5 5M13 4l-2 16" />
+      </symbol>
+      <symbol id="icon-user-node" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M5 21a7 7 0 0 1 14 0M4 12H2v5h2M20 12h2v5h-2M12 11v4" />
+      </symbol>
+      <symbol id="icon-cubes" viewBox="0 0 24 24">
+        <path d="m12 3 7 4-7 4-7-4Z" />
+        <path d="m5 11 7 4 7-4M5 15l7 4 7-4M5 7v8M19 7v8M12 11v8" />
+      </symbol>
+      <symbol id="icon-printer" viewBox="0 0 24 24">
+        <path d="M7 8V3h10v5M7 17H5a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-2" />
+        <path d="M7 14h10v7H7ZM17 12h.01" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4Z" />
+        <path d="M8 16v-4M12 16V8M16 16v-6M7 19h10" />
+      </symbol>
+      <symbol id="icon-app-code" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4Z" />
+        <path d="M4 9h16M10 13l-2 2 2 2M14 13l2 2-2 2" />
+      </symbol>
+      <symbol id="icon-workflow" viewBox="0 0 24 24">
+        <path d="M5 5h6v6H5ZM13 13h6v6h-6Z" />
+        <path d="M11 8h4a3 3 0 0 1 3 3v2M13 16H9a3 3 0 0 1-3-3v-2" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6Z" />
+        <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+      </symbol>
+      <symbol id="icon-brain" viewBox="0 0 24 24">
+        <path d="M9 4a4 4 0 0 0-4 4 4 4 0 0 0 0 8 4 4 0 0 0 4 4" />
+        <path d="M15 4a4 4 0 0 1 4 4 4 4 0 0 1 0 8 4 4 0 0 1-4 4" />
+        <path d="M9 4v16M15 4v16M9 9h6M9 15h6" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="icon-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.5" />
+        <path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="icon-rocket" viewBox="0 0 24 24">
+        <path d="M14 4c3.5-.8 5.4.1 6 0 .1.6.8 2.5 0 6-1 4.3-5.1 7.4-8 9l-7-7c1.6-2.9 4.7-7 9-8Z" />
+        <path d="M6 14 4 20l6-2M14 9h.01" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <path d="M6 10h12v10H6ZM8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="icon-stack" viewBox="0 0 24 24">
+        <path d="m12 3 8 4-8 4-8-4Z" />
+        <path d="m4 12 8 4 8-4M4 17l8 4 8-4" />
+      </symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1" />
+        <path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1" />
+      </symbol>
+    </svg>
+    <canvas id="ambient" aria-hidden="true"></canvas>
+    <div id="three-field" aria-hidden="true"></div>
+    <div class="mesh-field" aria-hidden="true"></div>
+    <div class="noise-layer" aria-hidden="true"></div>
+    <main id="stage" class="stage select-none" aria-live="polite">
+      <section class="slide slide-cover is-active" data-section="开场">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="overline">AI CAPABILITY PRACTICE</p>
+            <h1><span>AI+薪福通低开平台</span><span>的探索与实践</span></h1>
+            <h2>从需求判断到低开交付</h2>
+            <p class="lead">
+              面向产品运营岗位，把客户场景、平台规则和 Agent 能力连接起来，
+              让适合低开的个性化需求更快变成可验证、可交付、可复用的数字化方案。
+            </p>
+          </div>
+          <figure class="hero-poster" aria-hidden="true">
+            <img src="./assets/hero-launch-poster.webp" alt="" />
+          </figure>
+        </div>
+        <aside class="speaker-note">
+          各位领导、各位同事，今天汇报的是我在产品运营岗位中，把 AI 和薪福通低开平台结合起来的一次实践。重点不是介绍某个单独工具，而是讲清楚 AI 怎么从帮我写局部代码，逐步升级为能够参与客户个性化需求分析、低开改造和完整项目交付的协作能力。
+        </aside>
+      </section>
+
+      <section class="slide" data-section="背景">
+        <div class="slide-title">
+          <p>ROLE CONTEXT</p>
+          <h2>客户诉求高度个性化，标准产品很难覆盖 100% 需求</h2>
+          <div class="role-formula">复杂需求转开发落地 <span>×</span> 简单需求用低开快交付 <span>→</span> AI 提升判断、配置与验证效率</div>
+        </div>
+        <div class="role-context-layout role-context-blueprint">
+          <div class="blueprint-link link-platform-center" aria-hidden="true"></div>
+          <div class="blueprint-link link-center-question" aria-hidden="true"></div>
+          <section class="xft-platform-card blueprint-panel">
+            <div class="panel-corners"></div>
+            <h3>薪福通数字化服务平台</h3>
+            <div class="platform-badge">面向企业客户</div>
+            <p class="platform-subtitle">覆盖多类管理场景，一站式数字化管理</p>
+            <div class="platform-scenes">
+              <article><svg><use href="#icon-people" /></svg><b>人事管理</b><span>组织人事 / 员工档案 / 入转调离 / 合同管理</span></article>
+              <article><svg><use href="#icon-calendar" /></svg><b>假勤管理</b><span>排班管理 / 考勤打卡 / 请假出差 / 加班管理</span></article>
+              <article><svg><use href="#icon-yuan" /></svg><b>薪酬管理</b><span>算薪发薪 / 个税申报 / 薪资结构 / 报表分析</span></article>
+              <article><svg><use href="#icon-wallet" /></svg><b>费用管理</b><span>费用申请 / 报销管理 / 预算控制 / 费用分析</span></article>
+              <article><svg><use href="#icon-file-check" /></svg><b>OA 审批</b><span>流程引擎 / 多级审批 / 电子签章 / 消息通知</span></article>
+              <article><svg><use href="#icon-code" /></svg><b>低开平台</b><span>低代码开发 / 表单引擎 / 流程编排 / 集成开放</span></article>
+            </div>
+            <div class="platform-footer"><span><svg><use href="#icon-lock" /></svg>安全合规</span><span><svg><use href="#icon-stack" /></svg>稳定可靠</span><span><svg><use href="#icon-link" /></svg>开放集成</span></div>
+            <div class="platform-hologram" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </section>
+
+          <section class="operator-bridge blueprint-bridge">
+            <div class="bridge-pipes" aria-hidden="true"></div>
+            <h3>产品运营岗</h3>
+            <p>判断边界，连接客户、产品与开发</p>
+            <article class="bridge-card bridge-client"><svg><use href="#icon-people" /></svg><b>客户场景</b></article>
+            <div class="bridge-core"><svg><use href="#icon-user-node" /></svg><strong>产品<br />运营岗</strong></div>
+            <article class="bridge-card bridge-product"><svg><use href="#icon-cubes" /></svg><b>产品能力</b></article>
+            <article class="bridge-card bridge-lowcode"><svg><use href="#icon-code" /></svg><b>个性化实现</b></article>
+          </section>
+
+          <section class="client-question-wall blueprint-panel question-panel">
+            <div class="panel-corners"></div>
+            <h3><svg><use href="#icon-people" /></svg>标准产品之外的个性化问题</h3>
+            <div class="question-list">
+              <article><b>01</b><svg><use href="#icon-printer" /></svg><strong>企业专属单据输出</strong><span>审批单、报销单、证明按客户模板排版打印</span></article>
+              <article><b>02</b><svg><use href="#icon-link" /></svg><strong>内部系统接口打通</strong><span>按客户字段口径对接 ERP / OA / 财务系统</span></article>
+              <article><b>03</b><svg><use href="#icon-workflow" /></svg><strong>专属流程线上化</strong><span>把门店、项目、驻场等线下管理流程搬到线上</span></article>
+              <article><b>04</b><svg><use href="#icon-gear" /></svg><strong>企业制度规则适配</strong><span>按客户内控制度配置跨模块联动和校验逻辑</span></article>
+              <article><b>05</b><svg><use href="#icon-chart" /></svg><strong>管理层定制看板</strong><span>融合薪福通和外部数据，重组专属统计口径</span></article>
+            </div>
+          </section>
+
+          <section class="ai-practice-question ai-flow-panel">
+            <div class="ai-mark"><svg><use href="#icon-brain" /></svg><span>AI</span></div>
+            <div class="ai-copy">
+              <b>这次 AI 实践，是让 AI 结合薪福通低开平台</b>
+              <p>帮助产品运营岗更快判断需求边界，并高效完成简单低开需求的配置、验证和交付。</p>
+            </div>
+            <div class="ai-flow">
+              <i><svg><use href="#icon-search" /></svg>需求理解与分析</i>
+              <i><svg><use href="#icon-code" /></svg>边界判断与分流</i>
+              <i><svg><use href="#icon-gear" /></svg>快速改造与配置</i>
+              <i><svg><use href="#icon-check" /></svg>测试验证与优化</i>
+              <i><svg><use href="#icon-rocket" /></svg>交付上线与运营</i>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="slide" data-section="探索">
+        <div class="phase-case-layout">
+          <div class="phase-case-copy">
+            <p class="overline">WEB AI EXPLORATION</p>
+            <h2>从网页版对话工具开始，解决局部代码生成</h2>
+            <p>
+              早期主要使用豆包、元宝、DeepSeek 这类网页版 AI 工具，
+              把客户提出的单点需求拆成可描述、可生成、可验证的小模块。
+              单据自定义打印就是这类探索的典型案例。
+            </p>
+            <div class="phase-tool-strip">
+              <span>豆包</span><span>元宝</span><span>DeepSeek</span>
+              <b>局部效率 → 能生成</b>
+            </div>
+            <div class="metrics">
+              <div><b>PV</b><strong>674</strong></div>
+              <div><b>UV</b><strong>51</strong></div>
+              <div><b>价值</b><strong>流程闭环</strong></div>
+            </div>
+          </div>
+          <figure class="screenshot-frame print-shot">
+            <img src="./assets/case-print.png" alt="单据打印系统截图" />
+          </figure>
+          <div class="phase-value-grid">
+            <article>
+              <b>01</b>
+              <h3>统一入口</h3>
+              <p>把 OA、人事、考勤、资产、自定义单据的打印需求集中处理。</p>
+            </article>
+            <article>
+              <b>02</b>
+              <h3>符合制度</h3>
+              <p>输出结果贴合企业内部流转、留档、签字和管理格式。</p>
+            </article>
+            <article>
+              <b>03</b>
+              <h3>延伸产品</h3>
+              <p>用低开能力把标准功能延伸到真实客户流程里。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="知识库">
+        <div class="slide-title">
+          <p>CLAW AGENT EXPLORATION</p>
+          <h2>Claw 类工具探索：从单次问答走向项目化沉淀</h2>
+        </div>
+        <div class="claw-layout">
+          <section class="claw-diff-panel">
+            <h3>和网页版对话的区别</h3>
+            <article><b>上下文更长</b><span>不只是问一句答一句，而是围绕一个项目持续读取、分析和修改。</span></article>
+            <article><b>文件可沉淀</b><span>需求、代码、截图、规则、问题复盘可以落到项目目录和知识库里。</span></article>
+            <article><b>流程可推进</b><span>从需求拆解到页面搭建、数据结构、验证清单，能形成连续工作流。</span></article>
+            <article><b>经验可复用</b><span>半成品项目也有价值，关键是沉淀出下一次可调用的低开 Skill。</span></article>
+          </section>
+
+          <section class="claw-mindmap" aria-label="Claw 类工具探索思维导图">
+            <div class="mind-core">Claw 类<br />Agent</div>
+            <div class="mind-node m1"><b>网页对话</b><span>局部问答 / 代码片段</span></div>
+            <div class="mind-node m2"><b>项目上下文</b><span>文件、截图、需求、日志</span></div>
+            <div class="mind-node m3"><b>知识库</b><span>低开规则 / 平台资料</span></div>
+            <div class="mind-node m4"><b>ERP 半成品</b><span>SN / 库存 / 客户 / 仪表盘</span></div>
+            <div class="mind-node m5"><b>Skill 沉淀</b><span>目标、步骤、约束、验证</span></div>
+            <div class="mind-node m6"><b>可复用交付</b><span>下次更快进入正轨</span></div>
+          </section>
+
+          <section class="erp-showcase">
+            <div class="erp-shot erp-dashboard">
+              <img src="./assets/case-ecovacs-erp-dashboard.png" alt="科沃斯 ERP 仪表盘截图" />
+            </div>
+            <div class="erp-shot erp-mobile-a">
+              <img src="./assets/case-ecovacs-sn-inventory.jpg" alt="SN 码管理系统库存查询截图" />
+            </div>
+            <div class="erp-shot erp-mobile-b">
+              <img src="./assets/case-ecovacs-sn-picker.jpg" alt="SN 码管理系统扫码选择截图" />
+            </div>
+            <div class="erp-shot erp-mobile">
+              <img src="./assets/case-ecovacs-sn-mobile.jpg" alt="SN 码管理系统移动端截图" />
+            </div>
+          </section>
+
+          <div class="claw-result-line">
+            <b>关键变化</b>
+            <span>AI 不再只凭通用知识回答，而是结合产品知识，调用用户电脑资源如浏览器、IDE 等，深度参与需求实现。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="Agent">
+        <div class="slide-title">
+          <p>AGENT + SKILL</p>
+          <h2>让 Agent 分工，并用 Skill 固化可复用工作流</h2>
+        </div>
+        <div class="agent-skill-layout">
+          <div class="agent-lab compact">
+            <div class="axis-label x-left">办公生产力</div>
+            <div class="axis-label x-right">工程交付</div>
+            <div class="axis-label y-top">长期沉淀</div>
+            <div class="axis-label y-bottom">单次任务</div>
+            <div class="axis-line horizontal"></div>
+            <div class="axis-line vertical"></div>
+            <div class="agent-node codex">Codex<span>项目级开发</span></div>
+            <div class="agent-node claude">Claude Code<span>复杂理解</span></div>
+            <div class="agent-node hermes">Hermes<span>长期记忆</span></div>
+            <div class="agent-node resonix">Resonix<span>轻量工程</span></div>
+            <div class="agent-node workbuddy">WorkBuddy<span>办公协作</span></div>
+            <div class="agent-node trae">Trae<span>AI IDE</span></div>
+          </div>
+          <div class="used-skill-panel">
+            <h3>实践中用到的 Skill</h3>
+            <article><b>superpowers</b><span>增强任务拆解，先分析目标、拆分步骤、明确路径。</span><em>适用：复杂任务启动</em></article>
+            <article><b>self-improving</b><span>任务复盘与持续改进，把经验沉淀成下次规则。</span><em>适用：完成后总结</em></article>
+            <article><b>agent-autopilot</b><span>推动读取、分析、修改、验证、修正等多步骤自动执行。</span><em>适用：长链路任务</em></article>
+            <article><b>agent-skill-creator</b><span>创建新 Skill，固化目标、规则、步骤、输入输出和验证方式。</span><em>适用：重复任务模板化</em></article>
+            <article><b>kimi-webbridge</b><span>读取和整理网页文档、帮助中心、产品资料。</span><em>适用：资料采集整理</em></article>
+            <article><b>obsidian</b><span>沉淀需求、方案、代码片段、平台规则、客户案例和复盘。</span><em>适用：个人知识库</em></article>
+            <article><b>todo-management</b><span>拆解需求分析、开发、配置、样式、测试验证等任务清单。</span><em>适用：进度管理</em></article>
+            <article><b>vue</b><span>处理页面结构、组件拆分、状态管理和事件交互。</span><em>适用：前端工程化改造</em></article>
+            <article><b>frontend design</b><span>优化数据大屏、抽奖、打印页面的视觉和现场展示效果。</span><em>适用：界面与交互优化</em></article>
+            <article><b>html-ppt</b><span>把汇报内容组织成可触摸换页的 HTML 演示稿。</span><em>适用：发布会式汇报</em></article>
+          </div>
+        </div>
+        <div class="insight-line">AI 能力不是只看模型有多强，而是看能不能把人的经验、方法和约束转化成稳定可复用的工作流。</div>
+      </section>
+
+      <section class="slide" data-section="Skill">
+        <div class="slide-title">
+          <p>DI-KAI-LOWCODE</p>
+          <h2><span>di-kai-lowcode</span>：把 Agent 约束成低开交付流程</h2>
+        </div>
+        <div class="dikai-map" aria-label="di-kai-lowcode 低开交付流程图">
+          <div class="dikai-gates">
+            <article><b>01</b><svg><use href="#icon-search"></use></svg><strong>Continuity Gate</strong></article>
+            <article><b>02</b><svg><use href="#icon-file-check"></use></svg><strong>Build Brief</strong></article>
+            <article><b>03</b><svg><use href="#icon-cubes"></use></svg><strong>Resource Decision</strong></article>
+            <article><b>04</b><svg><use href="#icon-workflow"></use></svg><strong>Backend Contract</strong></article>
+            <article><b>05</b><svg><use href="#icon-code"></use></svg><strong>Frontend Gate</strong></article>
+          </div>
+
+          <div class="dikai-body">
+            <aside class="dikai-panel dikai-rules">
+              <h3><svg><use href="#icon-lock"></use></svg>硬约束</h3>
+              <article><svg><use href="#icon-gear"></use></svg><b>强制需求澄清</b></article>
+              <article><svg><use href="#icon-user-node"></use></svg><b>测试驱动开发</b></article>
+              <article><svg><use href="#icon-code"></use></svg><b>根因调查</b></article>
+              <article><svg><use href="#icon-shield"></use></svg><b>只做 UAT 边界</b></article>
+            </aside>
+
+            <section class="dikai-core">
+              <div class="dikai-orbit" aria-hidden="true">
+                <i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i>
+              </div>
+              <div class="dikai-core-mark">
+                <svg><use href="#icon-gear"></use></svg>
+                <span>di-kai-lowcode</span>
+                <strong>Operating Checklist</strong>
+                <em>Agent 被约束为低开应用构建流程</em>
+              </div>
+              <div class="dikai-layers">
+                <span><svg><use href="#icon-app-code"></use></svg>页面前端</span>
+                <span><svg><use href="#icon-stack"></use></svg>模型 / 数据库</span>
+                <span><svg><use href="#icon-link"></use></svg>API 编排</span>
+                <span><svg><use href="#icon-workflow"></use></svg>OA 流程</span>
+                <span><svg><use href="#icon-code"></use></svg>CSS / 样式包</span>
+                <span><svg><use href="#icon-gear"></use></svg>触发器</span>
+              </div>
+            </section>
+
+            <aside class="dikai-panel dikai-evidence">
+              <h3><svg><use href="#icon-file-check"></use></svg>交付证据</h3>
+              <article><svg><use href="#icon-stack"></use></svg><b>资源选择</b></article>
+              <article><svg><use href="#icon-code"></use></svg><b>后端读回</b></article>
+              <article><svg><use href="#icon-cubes"></use></svg><b>宿主交付</b></article>
+              <article><svg><use href="#icon-check"></use></svg><b>运行证明</b></article>
+            </aside>
+          </div>
+
+          <div class="dikai-footer">
+            <div>
+              <svg><use href="#icon-cubes"></use></svg>
+              <strong>核心价值</strong>
+              <span>按薪福通低开平台规则把应用做完整</span>
+            </div>
+            <div>
+              <svg><use href="#icon-workflow"></use></svg>
+              <strong>默认路线</strong>
+              <span>需求 → 应用上下文 → 资源决策 → 后端合同 → 前端实现 → 宿主验证 → UAT 证据</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="案例二">
+        <div class="case-split reverse">
+          <figure class="screenshot-frame dashboard-shot">
+            <img src="./assets/case-dashboard.png" alt="数据大屏截图" />
+          </figure>
+          <div class="case-copy">
+            <p class="overline">CASE 02</p>
+            <h2>数据大屏项目</h2>
+            <p>
+              从 GitHub 开源模板出发，通过 Codex + di-kai-lowcode 改造成适合薪福通低开平台展示和嵌入的应用。
+            </p>
+            <div class="launch-stats">
+              <strong>仅需 4 小时</strong>
+              <div class="mini-flow" aria-label="数据大屏交付流程">
+                <span>模板理解</span>
+                <i></i>
+                <span>页面迁移</span>
+                <i></i>
+                <span>样式调整</span>
+                <i></i>
+                <span>平台适配</span>
+                <i></i>
+                <span>展示验证</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="案例三">
+        <div class="case-split">
+          <div class="case-copy">
+            <p class="overline">CASE 03</p>
+            <h2>年会抽奖应用</h2>
+            <p>
+              基于开源 lottery 项目改造，将 3D 抽奖展示与低开平台的数据管理、
+              奖项配置、名单维护、结果导出结合起来。
+            </p>
+            <ul class="feature-list">
+              <li>3D 球形名单展示</li>
+              <li>奖项配置与名单管理</li>
+              <li>抽奖结果记录和导出</li>
+              <li>适合现场大屏全屏投放</li>
+            </ul>
+          </div>
+          <figure class="screenshot-frame lottery-shot">
+            <img src="./assets/case-lottery.png" alt="年会抽奖应用截图" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="现场案例">
+        <div class="htmlp-showcase" aria-label="HTML-PPT 实践复刻页">
+          <div class="htmlp-orb htmlp-orb-left" aria-hidden="true"></div>
+          <div class="htmlp-orb htmlp-orb-right" aria-hidden="true"></div>
+          <header class="htmlp-hero">
+            <h2><span>HTML-PPT</span> 让汇报从静态页面变成可交互产品</h2>
+            <p>这份材料本身，也是一次 <b>AI + 插件 + Skill</b> 的完整实践</p>
+          </header>
+
+          <section class="htmlp-panel htmlp-limits">
+            <h3>传统 PPT 的限制</h3>
+            <article><svg><use href="#icon-file-check"></use></svg><div><b>静态页面：</b><span>动画和交互有限</span></div></article>
+            <article><svg><use href="#icon-app-code"></use></svg><div><b>版式固化：</b><span>复杂信息难组织</span></div></article>
+            <article><svg><use href="#icon-printer"></use></svg><div><b>复用成本高：</b><span>改版依赖手工</span></div></article>
+            <article><svg><use href="#icon-chart"></use></svg><div><b>现场体验弱：</b><span>触摸屏和大屏适配有限</span></div></article>
+          </section>
+
+          <section class="htmlp-panel htmlp-advantages">
+            <h3>HTML-PPT 的优势</h3>
+            <article><svg><use href="#icon-user-node"></use></svg><div><b>可交互：</b><span>触摸换页、跳转、全屏、现场控制</span></div><em>01</em></article>
+            <article><svg><use href="#icon-gear"></use></svg><div><b>可动效：</b><span>微交互、入场动画、状态反馈</span></div><em>02</em></article>
+            <article><svg><use href="#icon-cubes"></use></svg><div><b>可组件化：</b><span>卡片、流程图、图表、控制台模块可复用</span></div><em>03</em></article>
+            <article><svg><use href="#icon-chart"></use></svg><div><b>可适配：</b><span>面向 1920×1080 大屏精确布局</span></div><em>04</em></article>
+            <article><svg><use href="#icon-workflow"></use></svg><div><b>可迭代：</b><span>像产品页面一样持续修改和验证</span></div><em>05</em></article>
+          </section>
+
+          <aside class="htmlp-panel htmlp-tools">
+            <h3>AI + 插件 + Skill 工具链</h3>
+            <article><i class="tool-blue"><svg><use href="#icon-file-check"></use></svg></i><div><b>Context Engineering</b><span>整理目标和内容结构</span></div></article>
+            <article><i class="tool-purple"><svg><use href="#icon-cubes"></use></svg></i><div><b>Product Design</b><span>生成交互原型和设计规约</span></div></article>
+            <article><i class="tool-green"><svg><use href="#icon-chart"></use></svg></i><div><b>imagegen</b><span>生成主视觉和参考图</span></div></article>
+            <article><i class="tool-red"><svg><use href="#icon-code"></use></svg></i><div><b>html-ppt</b><span>组织成 HTML 幻灯片</span></div></article>
+            <article><i class="tool-indigo"><svg><use href="#icon-app-code"></use></svg></i><div><b>frontend-design</b><span>提升界面质感和布局</span></div></article>
+            <article><i class="tool-gold"><svg><use href="#icon-cubes"></use></svg></i><div><b>di-kai-lowcode</b><span>理解低开交付流程</span></div></article>
+            <article><i class="tool-cyan"><svg><use href="#icon-check"></use></svg></i><div><b>Browser / Playwright</b><span>1920×1080 截图验收</span></div></article>
+          </aside>
+
+          <section class="htmlp-panel htmlp-process">
+            <h3>这份汇报是怎么做出来的</h3>
+            <div class="htmlp-steps">
+              <article><b>01</b><svg><use href="#icon-user-node"></use></svg><span>需求输入</span></article>
+              <i></i>
+              <article><b>02</b><svg><use href="#icon-file-check"></use></svg><span>文档理解</span></article>
+              <i></i>
+              <article><b>03</b><svg><use href="#icon-printer"></use></svg><span>产品设计</span></article>
+              <i></i>
+              <article><b>04</b><svg><use href="#icon-chart"></use></svg><span>视觉生成</span></article>
+              <i></i>
+              <article><b>05</b><svg><use href="#icon-code"></use></svg><span>HTML 实现</span></article>
+              <i></i>
+              <article><b>06</b><svg><use href="#icon-check"></use></svg><span>浏览器验收</span></article>
+              <i></i>
+              <article><b>07</b><svg><use href="#icon-rocket"></use></svg><span>现场演示</span></article>
+            </div>
+          </section>
+
+          <footer class="htmlp-summary">
+            <svg><use href="#icon-chart"></use></svg>
+            <strong>传统 PPT 更像文档，HTML-PPT 更像一个<span>可运行、可验证、可持续迭代</span>的汇报产品。</strong>
+          </footer>
+        </div>
+      </section>
+
+      <section class="slide" data-section="价值">
+        <div class="amplifier-board" aria-label="岗位能力放大器">
+          <div class="amp-topmark">PRODUCT OPS · AI WORKBENCH</div>
+          <div class="amp-title">
+            <p>AI · PRODUCT OPS</p>
+            <h2>AI 工具放大的，是产品运营的<span>需求转化能力</span></h2>
+            <em>不是让产品运营变成专职开发，而是在时间成本可控的场景下，用 AI 完成分析、表达、验证与轻量低开。</em>
+          </div>
+
+          <aside class="amp-side amp-input">
+            <b>输入</b>
+            <article><svg><use href="#icon-user-node"></use></svg><strong>客户诉求</strong><span>个性化问题</span></article>
+            <article><svg><use href="#icon-stack"></use></svg><strong>产品知识</strong><span>标准能力 / 低开边界</span></article>
+            <article><svg><use href="#icon-chart"></use></svg><strong>业务约束</strong><span>周期 / 成本 / 风险</span></article>
+          </aside>
+
+          <div class="amp-core">
+            <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+            <div class="amp-center"><strong>产品运营</strong><b>AI 协作台</b><span>AI WORKBENCH</span></div>
+          </div>
+
+          <section class="amp-card amp-efficiency">
+            <svg><use href="#icon-search"></use></svg>
+            <h3>需求判断</h3>
+            <p>把模糊诉求拆成场景、目标、边界和优先级</p>
+            <div class="amp-mini-grid"><span>需求澄清</span><span>场景拆解</span><span>边界判断</span></div>
+            <small>先判断是标准功能、配置交付，还是需要开发介入</small>
+          </section>
+
+          <section class="amp-card amp-boundary">
+            <svg><use href="#icon-file-check"></use></svg>
+            <h3>方案表达</h3>
+            <p>把需求转成原型、流程图和沟通材料</p>
+            <div class="amp-stage-flow"><span>问题定义</span><i></i><span>方案草图</span><i></i><span>沟通确认</span></div>
+            <small>让客户、产品、实施和开发更快对齐</small>
+          </section>
+
+          <section class="amp-card amp-service">
+            <svg><use href="#icon-code"></use></svg>
+            <h3>轻量低开</h3>
+            <p>对简单、边界清晰、时间敏感的需求做快速验证</p>
+            <div class="amp-mini-grid"><span>页面搭建</span><span>样式调整</span><span>低成本验证</span></div>
+            <small>只处理轻量场景，复杂需求仍交由开发团队完成</small>
+          </section>
+
+          <section class="amp-card amp-deposit">
+            <svg><use href="#icon-stack"></use></svg>
+            <h3>知识沉淀</h3>
+            <p>把需求、规则、案例和复盘沉淀成可复用资产</p>
+            <div class="amp-mini-grid"><span>案例库</span><span>知识库</span><span>Skill 资产</span></div>
+            <small>让下一次需求分析和低开交付更快进入正轨</small>
+          </section>
+
+          <aside class="amp-side amp-output">
+            <b>输出</b>
+            <article><svg><use href="#icon-check"></use></svg><strong>判断更准</strong><span>需求边界清晰</span></article>
+            <article><svg><use href="#icon-chart"></use></svg><strong>响应更快</strong><span>方案表达可视化</span></article>
+            <article><svg><use href="#icon-cubes"></use></svg><strong>协同更顺</strong><span>经验持续复用</span></article>
+          </aside>
+
+          <div class="amp-bottom-flow">
+            <span><svg><use href="#icon-user-node"></use></svg><b>收集诉求</b><small>客户问题 / 业务目标</small></span>
+            <i></i>
+            <span><svg><use href="#icon-brain"></use></svg><b>AI 辅助分析</b><small>澄清 / 拆解 / 分流</small></span>
+            <i></i>
+            <span><svg><use href="#icon-code"></use></svg><b>轻量验证</b><small>原型 / 低开 / 展示</small></span>
+            <i></i>
+            <span><svg><use href="#icon-check"></use></svg><b>协同交付</b><small>配置交付 / 开发交接</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide slide-final" data-section="收束">
+        <div class="final-lockup">
+          <p>FINAL TAKEAWAY</p>
+          <h2>AI 对产品运营岗最大的价值</h2>
+          <h1>把对客户、产品和场景的理解<br />更快转化为可落地的数字化解决方案</h1>
+          <span>谢谢大家</span>
+        </div>
+      </section>
+    </main>
+
+    <button class="touch-zone touch-left" type="button" aria-label="上一页"></button>
+    <button class="touch-zone touch-right" type="button" aria-label="下一页"></button>
+    <nav class="deck-nav" aria-label="幻灯片导航">
+      <button class="nav-arrow" type="button" data-action="prev">上一页</button>
+      <div class="progress-shell"><div class="progress-bar"></div></div>
+      <div class="slide-count"><span id="current">01</span><i>/</i><span id="total">11</span></div>
+      <button class="nav-arrow" type="button" data-action="next">下一页</button>
+    </nav>
+    <div class="chapter-pills" aria-label="章节"></div>
+    <button class="fullscreen" type="button">全屏</button>
+    <button class="tool-button" type="button" aria-label="打开演示工具" title="演示工具">
+      <span></span><span></span>
+    </button>
+    <section class="component-popover" aria-label="演示工具">
+      <label for="jump-input">跳转到页码</label>
+      <input id="jump-input" inputmode="numeric" autocomplete="off" placeholder="输入 1-11 后回车" />
+      <div class="empty-state">触摸屏现场可用左右两侧热区换页，也可以用底部按钮、键盘方向键和页码跳转。</div>
+    </section>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./deck.js"></script>
+  </body>
+</html>

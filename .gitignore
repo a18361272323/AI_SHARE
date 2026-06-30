@@ -1,0 +1,8 @@
+node_modules/
+output/
+.playwright-cli/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+*.pptx

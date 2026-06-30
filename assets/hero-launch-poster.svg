@@ -1,0 +1,151 @@
+<svg width="1600" height="1600" viewBox="0 0 1600 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(430 420) rotate(50) scale(790 620)">
+      <stop stop-color="#38D7C8" stop-opacity=".52"/>
+      <stop offset=".48" stop-color="#1A3450" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#05070B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1220 410) rotate(125) scale(780 560)">
+      <stop stop-color="#7AA7FF" stop-opacity=".44"/>
+      <stop offset=".55" stop-color="#12203A" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#05070B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlowC" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(950 1230) rotate(125) scale(820 460)">
+      <stop stop-color="#FF6B5F" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#0B1924" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#05070B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frameLine" x1="190" y1="164" x2="1405" y2="1434" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".42"/>
+      <stop offset=".31" stop-color="#38D7C8" stop-opacity=".54"/>
+      <stop offset=".68" stop-color="#7AA7FF" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="glassFill" x1="316" y1="330" x2="1265" y2="1180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".20"/>
+      <stop offset=".45" stop-color="#CAD8FF" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="cyanBlue" x1="364" y1="576" x2="1218" y2="950" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38D7C8"/>
+      <stop offset=".54" stop-color="#7AA7FF"/>
+      <stop offset="1" stop-color="#FF6B5F"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="438" y1="1070" x2="1160" y2="1130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9B46A" stop-opacity=".18"/>
+      <stop offset=".52" stop-color="#D9B46A" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#38D7C8" stop-opacity=".22"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="34" stdDeviation="42" flood-color="#000000" flood-opacity=".42"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="24" flood-color="#38D7C8" flood-opacity=".14"/>
+    </filter>
+    <filter id="thinGlow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .18"/>
+      </feComponentTransfer>
+    </filter>
+    <clipPath id="posterClip">
+      <rect x="108" y="96" width="1384" height="1408" rx="78"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1600" height="1600" fill="#05070B"/>
+  <g clip-path="url(#posterClip)">
+    <rect x="108" y="96" width="1384" height="1408" rx="78" fill="#071018"/>
+    <rect x="108" y="96" width="1384" height="1408" rx="78" fill="url(#bgGlowA)"/>
+    <rect x="108" y="96" width="1384" height="1408" rx="78" fill="url(#bgGlowB)"/>
+    <rect x="108" y="96" width="1384" height="1408" rx="78" fill="url(#bgGlowC)"/>
+
+    <g opacity=".28">
+      <path d="M164 376H1450M164 520H1450M164 664H1450M164 808H1450M164 952H1450M164 1096H1450M164 1240H1450" stroke="white" stroke-opacity=".18"/>
+      <path d="M254 162V1450M398 162V1450M542 162V1450M686 162V1450M830 162V1450M974 162V1450M1118 162V1450M1262 162V1450M1406 162V1450" stroke="white" stroke-opacity=".14"/>
+    </g>
+
+    <path d="M254 1148C443 1022 554 985 737 996C906 1006 995 1108 1172 1016C1283 958 1365 870 1478 715" stroke="url(#goldLine)" stroke-width="3" stroke-linecap="round" opacity=".92"/>
+    <path d="M198 690C398 554 560 514 756 572C918 620 1072 758 1398 542" stroke="#38D7C8" stroke-width="2" stroke-opacity=".34"/>
+    <path d="M228 876C452 798 598 806 764 868C967 944 1080 938 1390 792" stroke="#7AA7FF" stroke-width="2" stroke-opacity=".30"/>
+
+    <g filter="url(#softShadow)">
+      <path d="M407 1090L799 864L1193 1090L800 1321L407 1090Z" fill="#07131F" fill-opacity=".84" stroke="white" stroke-opacity=".16"/>
+      <path d="M485 1087L799 906L1115 1088L800 1272L485 1087Z" fill="url(#glassFill)" stroke="#38D7C8" stroke-opacity=".36"/>
+      <path d="M588 1083L800 961L1014 1084L800 1209L588 1083Z" fill="#07131F" fill-opacity=".72" stroke="#D9B46A" stroke-opacity=".46"/>
+    </g>
+
+    <g filter="url(#softShadow)">
+      <path d="M355 805L799 548L1244 805L800 1066L355 805Z" fill="#0B1522" fill-opacity=".88" stroke="white" stroke-opacity=".18"/>
+      <path d="M430 803L799 590L1169 804L800 1021L430 803Z" fill="url(#glassFill)" stroke="#7AA7FF" stroke-opacity=".35"/>
+      <path d="M514 801L799 636L1086 802L800 969L514 801Z" fill="#07131F" fill-opacity=".55" stroke="#38D7C8" stroke-opacity=".46"/>
+    </g>
+
+    <g filter="url(#softShadow)">
+      <path d="M470 556L799 366L1130 556L800 750L470 556Z" fill="#0B1522" fill-opacity=".9" stroke="white" stroke-opacity=".2"/>
+      <path d="M540 554L799 405L1060 555L800 708L540 554Z" fill="url(#glassFill)" stroke="#38D7C8" stroke-opacity=".52"/>
+      <path d="M652 552L800 467L949 553L800 640L652 552Z" fill="url(#cyanBlue)" fill-opacity=".86"/>
+    </g>
+
+    <g filter="url(#thinGlow)">
+      <path d="M800 640V964" stroke="#38D7C8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M800 708V1206" stroke="#7AA7FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 18"/>
+      <circle cx="800" cy="640" r="9" fill="#061018" stroke="#38D7C8" stroke-width="4"/>
+      <circle cx="800" cy="964" r="8" fill="#061018" stroke="#7AA7FF" stroke-width="4"/>
+      <circle cx="800" cy="1206" r="7" fill="#061018" stroke="#D9B46A" stroke-width="3"/>
+    </g>
+
+    <g opacity=".96" filter="url(#softShadow)">
+      <rect x="238" y="418" width="246" height="106" rx="26" fill="#07131F" fill-opacity=".72" stroke="#38D7C8" stroke-opacity=".42"/>
+      <rect x="1116" y="424" width="248" height="106" rx="26" fill="#07131F" fill-opacity=".72" stroke="#7AA7FF" stroke-opacity=".42"/>
+      <rect x="242" y="968" width="262" height="112" rx="26" fill="#07131F" fill-opacity=".75" stroke="#D9B46A" stroke-opacity=".36"/>
+      <rect x="1106" y="956" width="270" height="124" rx="26" fill="#07131F" fill-opacity=".75" stroke="#38D7C8" stroke-opacity=".36"/>
+      <path d="M484 480C545 496 589 519 652 552" stroke="#38D7C8" stroke-opacity=".46"/>
+      <path d="M1116 478C1056 498 1010 521 949 553" stroke="#7AA7FF" stroke-opacity=".46"/>
+      <path d="M504 1022C540 1044 559 1059 588 1083" stroke="#D9B46A" stroke-opacity=".36"/>
+      <path d="M1106 1018C1066 1043 1042 1058 1014 1084" stroke="#38D7C8" stroke-opacity=".36"/>
+      <text x="360" y="462" text-anchor="middle" fill="#F2F6FF" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="30" font-weight="800">客户场景</text>
+      <text x="360" y="500" text-anchor="middle" fill="#9AAABD" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="20" font-weight="700">需求输入</text>
+      <text x="1240" y="468" text-anchor="middle" fill="#F2F6FF" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="30" font-weight="800">知识库</text>
+      <text x="1240" y="506" text-anchor="middle" fill="#9AAABD" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="20" font-weight="700">平台规则</text>
+      <text x="373" y="1018" text-anchor="middle" fill="#F2F6FF" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="30" font-weight="800">Agent</text>
+      <text x="373" y="1056" text-anchor="middle" fill="#9AAABD" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="20" font-weight="700">执行协作</text>
+      <text x="1241" y="1009" text-anchor="middle" fill="#F2F6FF" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="30" font-weight="800">Skill</text>
+      <text x="1241" y="1047" text-anchor="middle" fill="#9AAABD" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="20" font-weight="700">交付约束</text>
+    </g>
+
+    <g filter="url(#softShadow)">
+      <rect x="486" y="196" width="628" height="92" rx="28" fill="#07131F" fill-opacity=".68" stroke="white" stroke-opacity=".18"/>
+      <text x="800" y="253" text-anchor="middle" fill="#F2F6FF" font-family="Microsoft YaHei, PingFang SC, Arial" font-size="36" font-weight="900">AI LOW-CODE DELIVERY ENGINE</text>
+    </g>
+
+    <g opacity=".92">
+      <circle cx="274" cy="674" r="5" fill="#38D7C8"/>
+      <circle cx="392" cy="615" r="4" fill="#7AA7FF"/>
+      <circle cx="1338" cy="682" r="5" fill="#38D7C8"/>
+      <circle cx="1216" cy="676" r="4" fill="#D9B46A"/>
+      <circle cx="614" cy="1216" r="5" fill="#7AA7FF"/>
+      <circle cx="1010" cy="1236" r="5" fill="#38D7C8"/>
+      <circle cx="904" cy="338" r="4" fill="#D9B46A"/>
+      <circle cx="695" cy="336" r="4" fill="#38D7C8"/>
+    </g>
+
+    <g opacity=".16">
+      <text x="222" y="1378" fill="#F2F6FF" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="700">backend-contract.json</text>
+      <text x="1010" y="1380" fill="#F2F6FF" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="700">pre-frontend-gate.json</text>
+      <text x="230" y="252" fill="#F2F6FF" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">selectedResourceKeys</text>
+      <text x="1156" y="252" fill="#F2F6FF" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">UAT evidence</text>
+    </g>
+
+    <rect width="1600" height="1600" filter="url(#grain)" opacity=".35"/>
+  </g>
+
+  <rect x="109" y="97" width="1382" height="1406" rx="77" stroke="url(#frameLine)" stroke-width="2"/>
+  <rect x="132" y="120" width="1336" height="1360" rx="58" stroke="white" stroke-opacity=".08"/>
+</svg>
