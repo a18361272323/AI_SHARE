@@ -24,35 +24,53 @@ function rewriteHtml(html) {
 }
 
 function buildOnMountScript(base64Html) {
-  return `// xft-ai-launch-deck lowcode iframe injection
-var currentWindow = env.getCurrentWindow();
-var screenWidth = currentWindow.screen.width;
-var screenHeight = currentWindow.screen.height;
-var container =
-  document.getElementsByClassName("xcode-pc-page")[0] ||
-  document.getElementsByClassName("xcode-mobile-page")[0] ||
-  document.body;
+  return `const events = {
 
-container.setAttribute(
-  "style",
-  "width: " + screenWidth + "px; height: " + screenHeight + "px; padding: 0; overflow: hidden;"
-);
+  onMount: (params, data, env) => {
+    function decodeBase64Utf8(base64) {
+      var binary = atob(base64);
+      var bytes = new Uint8Array(binary.length);
 
-var oldFrame = document.getElementById("xft-ai-launch-deck-frame");
-if (oldFrame) {
-  oldFrame.remove();
+      for (var i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    var currentWindow = env.getCurrentWindow();
+    var screenWidth = currentWindow.screen.width;
+    var screenHeight = currentWindow.screen.height;
+
+    var container = document.getElementsByClassName('xcode-pc-page')[0];
+
+    var workbench = document.getElementsByClassName('xcode-layout-content procode-render-workbench-content')[0];
+    workbench.style.padding = '0';
+    container.setAttribute(
+        'style',
+        'width: '  + '100%; height: '  + '100%;'
+    );
+    container.style.padding = '0px 0px';
+    container.innerHTML = '';
+
+    var iframe = document.createElement('iframe');
+    iframe.setAttribute('id', 'lottery-frame');
+    iframe.frameBorder = '0';
+    iframe.setAttribute(
+        'style',
+        'width: 100%; height: 100%; position: relative; border: 0; display: block;'
+    );
+
+    var htmlContent = decodeBase64Utf8("${base64Html}");
+    iframe.srcdoc = htmlContent;
+    container.appendChild(iframe);
+  },
+
+  onSuccess: (params, data, env) => {
+
+  },
+
 }
-
-var iframe = document.createElement("iframe");
-iframe.setAttribute("id", "xft-ai-launch-deck-frame");
-iframe.frameBorder = "0";
-iframe.setAttribute(
-  "style",
-  "width: 100%; height: 100%; border: 0; display: block; position: relative;"
-);
-
-iframe.srcdoc = base64Decode("${base64Html}");
-container.appendChild(iframe);
 `;
 }
 
